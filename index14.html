@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Console Calculator</title>
+</head>
+<body>
+
+<h2>Console Based Calculator</h2>
+<p>Open the browser console (Press F12) to use the calculator.</p>
+
+<script>
+
+let history = [];
+
+function showMenu() {
+    console.log("===== SMART CONSOLE CALCULATOR =====");
+    console.log("1 ➜ Addition");
+    console.log("2 ➜ Subtraction");
+    console.log("3 ➜ Multiplication");
+    console.log("4 ➜ Division");
+    console.log("5 ➜ Power");
+    console.log("6 ➜ Square Root");
+    console.log("7 ➜ Percentage");
+    console.log("8 ➜ Show History");
+    console.log("9 ➜ Clear History");
+    console.log("0 ➜ Exit");
+}
+
+function calculator() {
+
+    while(true){
+
+        showMenu();
+
+        let choice = prompt("Enter your choice:");
+
+        if(choice == 0){
+            console.log("Calculator Closed ✅");
+            break;
+        }
+
+        if(choice == 8){
+            console.log("Calculation History:", history);
+            continue;
+        }
+
+        if(choice == 9){
+            history = [];
+            console.log("History Cleared 🧹");
+            continue;
+        }
+
+        let num1 = Number(prompt("Enter first number:"));
+        let num2;
+        let result;
+
+        switch(choice){
+
+            case "1":
+                num2 = Number(prompt("Enter second number:"));
+                result = num1 + num2;
+                break;
+
+            case "2":
+                num2 = Number(prompt("Enter second number:"));
+                result = num1 - num2;
+                break;
+
+            case "3":
+                num2 = Number(prompt("Enter second number:"));
+                result = num1 * num2;
+                break;
+
+            case "4":
+                num2 = Number(prompt("Enter second number:"));
+                result = num1 / num2;
+                break;
+
+            case "5":
+                num2 = Number(prompt("Enter power value:"));
+                result = num1 ** num2;
+                break;
+
+            case "6":
+                result = Math.sqrt(num1);
+                break;
+
+            case "7":
+                num2 = Number(prompt("Enter percentage value:"));
+                result = (num1 * num2) / 100;
+                break;
+
+            default:
+                console.log("Invalid Choice ❌");
+                continue;
+        }
+
+        console.log("Result =", result);
+
+        history.push(result);
+    }
+}
+
+calculator();
+
+</script>
+
+</body>
+</html>
